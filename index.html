@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Ricky ❤️ Usi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffd6e8,#fff1c1);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",
+               Roboto,Helvetica,Arial,sans-serif;
+}
+
+/* CARD */
+.card{
+  background:#fff;
+  padding:26px;
+  border-radius:22px;
+  width:90%;
+  max-width:400px;
+  text-align:center;
+  box-shadow:0 12px 30px rgba(0,0,0,.18);
+}
+
+h1,h2{
+  color:#ff4f8b;
+  font-weight:700;
+}
+
+p{
+  color:#444;
+  font-size:15px;
+  line-height:1.6;
+}
+
+/* BUTTON */
+button{
+  background:#ff5fa2;
+  color:#fff;
+  border:none;
+  padding:12px 20px;
+  margin:6px;
+  border-radius:25px;
+  cursor:pointer;
+  font-size:15px;
+  font-weight:600;
+}
+button:hover{background:#ff2f89}
+
+.hidden{display:none}
+
+input{
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #ccc;
+  width:160px;
+  text-align:center;
+  font-size:16px;
+}
+
+/* SHAKE */
+.shake{animation:shake .3s}
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-6px)}
+  50%{transform:translateX(6px)}
+  75%{transform:translateX(-6px)}
+  100%{transform:translateX(0)}
+}
+
+/* 🦖 DINO KUNING (NAILONG) */
+.dino{
+  font-size:70px;
+  margin-top:18px;
+  animation:dinoDance 1s infinite ease-in-out;
+}
+@keyframes dinoDance{
+  0%{transform:translateY(0) rotate(-5deg)}
+  50%{transform:translateY(-10px) rotate(5deg)}
+  100%{transform:translateY(0) rotate(-5deg)}
+}
+
+#warning{
+  margin-top:12px;
+  color:#ff4f8b;
+  font-weight:600;
+}
+
+#hint{
+  display:none;
+  font-size:13px;
+  color:#ff7fae;
+  margin-top:6px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6c2b0c3a1e.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HOME -->
+<div class="card" id="home">
+  <h1>💖 Ricky & Usi 💖</h1>
+  <p>Website kecil yang isinya rasa besar</p>
+
+  <button id="btnMusic">🎵 Putar Musik</button><br>
+  <button id="btnOpen">🔐 Halaman Rahasia</button>
+</div>
+
+<!-- PIN PAGE -->
+<div class="card hidden" id="pinPage">
+  <h2>🔐 Halaman Rahasia</h2>
+  <p>
+    Masukkan PIN rahasia ya, Usi 🥰<br>
+    <small>(PIN-nya tanggal jadian kita, masa poho?? 😝💖)</small>
+  </p>
+
+  <input id="pin" type="password" placeholder="PIN"><br><br>
+
+  <button id="btnCek">Masuk 💖</button>
+  <button id="btnBack">⬅ Kembali</button>
+
+  <div id="warning"></div>
+  <div id="hint">💡 Petunjuk: 26 • 11 • 25 😉</div>
+
+  <!-- 🦖 NAILONG -->
+  <div class="dino">🦖</div>
+  <p style="font-size:13px;color:#999">*Nailong lagi nungguin kamu inget PIN 😆*</p>
+</div>
+
+<!-- RAHASIA -->
+<div class="card hidden" id="rahasia">
+  <h2>💖 Rahasia Kita</h2>
+  <p>
+    Kalau kamu bisa sampai sini,<br>
+    berarti kamu benar-benar<br>
+    orang yang aku sayang 🥰
+  </p>
+  <p>
+    Terima kasih sudah jadi<br>
+    <b>Usi Susilawati</b> 🤍
+  </p>
+  <p><b>— Muhamad Ricky Fadilah —</b></p>
+
+  <button onclick="location.reload()">⬅ Kembali</button>
+</div>
+
+<script>
+const home=document.getElementById("home");
+const pinPage=document.getElementById("pinPage");
+const rahasia=document.getElementById("rahasia");
+
+const btnOpen=document.getElementById("btnOpen");
+const btnBack=document.getElementById("btnBack");
+const btnCek=document.getElementById("btnCek");
+const btnMusic=document.getElementById("btnMusic");
+
+const input=document.getElementById("pin");
+const warning=document.getElementById("warning");
+const hint=document.getElementById("hint");
+const music=document.getElementById("music");
+
+let salah=0;
+const pinBenar="261125";
+
+/* MUSIK (iPhone Safe) */
+btnMusic.onclick=()=>{
+  if(music.paused){
+    music.play();
+    btnMusic.innerText="⏸ Pause Musik";
+  }else{
+    music.pause();
+    btnMusic.innerText="🎵 Putar Musik";
+  }
+};
+
+/* NAV */
+btnOpen.onclick=()=>{
+  home.classList.add("hidden");
+  pinPage.classList.remove("hidden");
+};
+
+btnBack.onclick=()=>{
+  pinPage.classList.add("hidden");
+  home.classList.remove("hidden");
+};
+
+/* PIN */
+btnCek.onclick=()=>{
+  if(input.value===pinBenar){
+    pinPage.classList.add("hidden");
+    rahasia.classList.remove("hidden");
+  }else{
+    salah++;
+    input.value="";
+    input.classList.add("shake");
+    setTimeout(()=>input.classList.remove("shake"),300);
+
+    if(salah===1){
+      warning.innerText="😤 PARAH KAMU MH, BENER-BENER POHO";
+    }else if(salah===2){
+      warning.innerText="💔 ATIT ATI CAYAH TEYUS 😭";
+      hint.style.display="block";
+    }else{
+      warning.innerText="🦖 NAILONG AJA SAMPE NGAMBEK!";
+    }
+  }
+};
+</script>
+
+</body>
+</html>
